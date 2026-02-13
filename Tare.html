@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestor Tareas</title>
+</head>
+<body>
+    <div>
+        <span>Tarea: </span>
+        <input type="text" id="nuevaTarea" placeholder="ingrese tarea">
+        <button onclick="guardar()">Guardar</button>
+    </div>
+    
+    <h4>Lista:</h4>
+    <ol id="misTareas"></ol>
+
+    <script>
+        function guardar() {
+            const campo = document.getElementById("nuevaTarea");
+            const valor = campo.value.trim();
+            
+            if (valor == "") {
+                window.alert("Debe ingresar texto");
+                return;
+            }
+            
+            const item = document.createElement("li");
+            item.innerHTML = valor;
+            
+            document.getElementById("misTareas").appendChild(item);
+            
+            campo.value = "";
+            campo.focus();
+        }
+    </script>
+</body>
+</html>
